@@ -21,9 +21,12 @@ This history summarizes the changes present on the `Stage` branch.
 | 2026-11-25 | `4cec289` | Generated an update to the repository documentation. | `docs/API.md`, `docs/ARCHITECTURE.md`, `docs/CHANGE_HISTORY.md` |
 | 2026-11-25 | `064ef55` | Merged the pull request that changed order quantity validation. | Pull request #9, `OrderService.java` |
 | 2026-09-11 | `97aa23b` | Changed order quantity validation to reject values less than or equal to 1. | `src/main/java/com/example/demo/service/OrderService.java` |
+| 2026-11-30 | `54dbfe1` | Added `POST /orders/{id}/cancelling` to return the current order while checking cancellation status. | `src/main/java/com/example/demo/controller/OrderController.java` |
+| 2026-11-30 | `fa4e081` | Merged pull request #11, adding the order cancelling-status endpoint. | Pull request #11, `OrderController.java` |
+| 2026-11-25 | `ee20cfc` | Generated the latest documentation update for the Stage branch. | `docs/API.md`, `docs/ARCHITECTURE.md`, `docs/CHANGE_HISTORY.md` |
 
 ## Current state
 
-The latest `Stage` merge incorporates quantity-validation changes in `OrderService.java`. The service currently rejects quantities less than or equal to 1, while retaining the existing failure message `Quantity must be greater than zero`.
+The latest `Stage` merge incorporates the quantity-validation behavior in `OrderService.java` and adds the `/orders/{id}/cancelling` compatibility endpoint. The service currently rejects quantities less than or equal to 1, while retaining the existing failure message `Quantity must be greater than zero`.
 
 The application remains an in-memory order service with the endpoints documented in [API.md](API.md). Documentation generation is automated by `.github/workflows/update-documentation.yml`, which runs on `Stage` pushes and manual dispatches while ignoring documentation-only paths to avoid recursive runs.

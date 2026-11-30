@@ -64,6 +64,12 @@ Cancels an order and returns the updated order. A paid order is marked `paymentS
 
 Returns the complete order object for the requested ID. This compatibility endpoint is named as a cancellation check but does not change state or return a separate boolean.
 
+## Check cancelling state
+
+`POST /orders/{id}/cancelling`
+
+Returns the complete order object for the requested ID. This compatibility endpoint is named as a cancellation-status check but does not change state or return a separate boolean.
+
 ## Get status
 
 `GET /orders/{id}/status`

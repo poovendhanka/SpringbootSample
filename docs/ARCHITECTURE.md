@@ -50,6 +50,7 @@ flowchart LR
 - **OrderController** (`com.example.demo.controller.OrderController`) maps REST operations below `/orders` and delegates to `OrderService`.
 - **OrderService** (`com.example.demo.service.OrderService`) owns a `HashMap<Integer, Map<String, Object>>`, assigns sequential IDs beginning at 1, and contains the order rules.
 - **Order representation** uses `LinkedHashMap` for newly created orders and status responses. Orders are keyed by integer ID.
+- **Cancellation compatibility routes** expose `POST /orders/{id}/canceled` and `POST /orders/{id}/cancelling`; both delegate to order retrieval and do not mutate cancellation state.
 
 ## Order Validation and Pricing
 
