@@ -53,6 +53,12 @@ public class OrderController {
         return orderService.getOrder(id);
     }
 
+    //to check order cancelling status
+     @PostMapping("/{id}/cancelling")
+    public Map<String, Object> cancellingOrdered(@PathVariable int id) {
+        return orderService.getOrder(id);
+    }
+
     @GetMapping("/{id}/status")
     public Map<String, Object> getStatus(@PathVariable int id) {
         return orderService.getOrderStatus(id);
